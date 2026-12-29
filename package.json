@@ -1,0 +1,14 @@
+{
+  "name": "next-stop",
+  "version": "1.0.0",
+  "description": "A placement drive tracker for final-year students",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/logic.test.js tests/store.test.js",
+    "test:browser": "node --test tests/browser.test.js"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

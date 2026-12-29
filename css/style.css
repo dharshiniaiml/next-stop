@@ -1,0 +1,131 @@
+/* Colours come from Indian railways: maroon coaches and yellow station signs. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #1c1115); --soft: light-dark(#f7f1f3, #291a20); --line: light-dark(#e3d5da, #46313a);
+  --ink: light-dark(#26131a, #f6ecef); --quiet: light-dark(#6d5660, #bda6af);
+  --coach: light-dark(#6e1431, #430b1d); --mark: light-dark(#8b1a3f, #ff9dba);
+  --sign: #ffc800; --on-sign: #1f1400; --bad: light-dark(#b3261e, #ffb0a8); --good: light-dark(#17603a, #93dcb1);
+  --quick: 120ms ease-out;
+}
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Anek Latin', system-ui, sans-serif; display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh }
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0 } ul, ol { list-style: none }
+h1 { font-size: 32px; line-height: 1.1; font-weight: 700; font-stretch: 88%; outline: 0 }
+h2 { font-size: 16px; line-height: 1.3; font-weight: 700 } h2 span { font-weight: 400; color: var(--quiet) }
+a { color: var(--mark) }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px } #title:focus-visible, #tasks-panel:focus-visible { outline: 0 } /* focused by the app for screen readers */
+button, .button { font: inherit; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; min-height: 40px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none }
+button:hover, .button:hover { background: var(--soft) } .button:focus-within { outline: 3px solid var(--mark); outline-offset: 2px }
+button.main { background: var(--coach); color: #fff; border-color: transparent } button.main:hover { filter: brightness(1.15) }
+button.link { border: 0; background: none; padding: 0 2px; min-height: 32px; color: var(--mark); text-decoration: underline }
+input, select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid light-dark(#a18791, #7d626d); border-radius: 6px; min-height: 40px; padding: 6px 10px; width: 100% }
+input[type=checkbox] { width: 18px; height: 18px; min-height: 0; accent-color: var(--mark); flex: none } input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0 }
+[aria-invalid] { border-color: var(--bad); border-width: 2px } ::placeholder { color: var(--quiet); opacity: 1 }
+kbd { font: inherit; font-size: 13px; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px }
+.skip { position: fixed; top: -60px; left: 8px; background: var(--sign); color: var(--on-sign); padding: 8px 12px; z-index: 9 } .skip:focus { top: 8px }
+
+/* Sidebar */
+header { background: var(--coach); color: #fff; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; position: sticky; top: 0; height: 100vh }
+header :focus-visible { outline-color: var(--sign) }
+.brand { color: #fff; font-size: 24px; font-weight: 800; font-stretch: 80%; text-decoration: none; padding-left: 8px }
+nav { display: grid; gap: 4px }
+nav a { color: #fff; text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 500 } nav a:hover { background: #ffffff1f } nav a[aria-current] { background: #fff; color: #6e1431; font-weight: 700 }
+.add { background: var(--sign); color: var(--on-sign); border: 0; justify-content: center } .add:hover { background: #ffd84d }
+.head-end { margin-top: auto; display: grid; gap: 4px } .head-end button { background: none; color: #fff; border: 0; padding: 6px 8px; font-weight: 500; justify-content: space-between } .head-end button:hover { background: #ffffff1f } #offline { font-size: 14px; padding: 8px }
+
+.page { padding: 32px clamp(16px, 4vw, 48px) 96px; max-width: 1240px; width: 100% }
+main { display: grid; gap: 24px; min-height: 70vh; align-content: start }
+footer { margin-top: 48px; color: var(--quiet); font-size: 14px }
+#warning { background: var(--bad); color: var(--bg); padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-weight: 600 }
+
+/* The station sign */
+.sign { background: var(--sign); color: var(--on-sign); padding: 20px 24px; border-radius: 4px; border: 3px solid var(--on-sign); outline: 5px solid var(--sign); margin: 5px }
+.sign a { color: inherit; text-decoration: none } .sign a:hover { text-decoration: underline } .sign-when { font-weight: 700; font-size: 18px }
+.sign-what { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 800; font-stretch: 80%; margin: 2px 0 6px; overflow-wrap: anywhere }
+.sign.quiet .sign-what { font-size: 26px }
+.note { color: var(--quiet) }
+
+.tools { display: grid; grid-template-columns: minmax(0, 1fr) 160px 180px auto; gap: 8px; align-items: center } .check { display: flex; gap: 8px; align-items: center; min-height: 40px; padding-left: 8px }
+
+/* List */
+.group { display: grid; gap: 4px } .group > h2 { padding-bottom: 6px; border-bottom: 2px solid var(--ink) }
+.row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) minmax(0, 1fr) 112px; gap: 20px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line) }
+.row:focus-within { background: var(--soft); box-shadow: -12px 0 var(--soft), 12px 0 var(--soft) }
+.row-name, .card > a { color: inherit; text-decoration: none; display: grid } .row-name:hover b, .card > a:hover b { text-decoration: underline }
+.row-name b, .row-name span, .row-date span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .row-name span, .row-date span, .card > a span { color: var(--quiet); font-size: 15px }
+.row-name b { font-size: 18px; line-height: 1.3 } .row-date, .row-end { display: grid } .row-end { justify-items: end } .late { color: var(--bad) }
+.row-track { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 14px; align-items: center }
+.stage-select { border-color: transparent; background: var(--soft); font-weight: 600; font-size: 15px; min-height: 36px; padding: 4px 6px }
+.fit { font-size: 14px; font-weight: 600 } .fit.yes { color: var(--good) } .fit.no { color: var(--bad) } .fit.unknown { color: var(--quiet) }
+
+/* Track: a line with stops */
+.track { display: flex; align-items: center } .track i { flex: 1; height: 4px; background: var(--line); position: relative } .track i:first-child { flex: 0 0 5px }
+.track i::after { content: ''; position: absolute; right: -4px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); z-index: 1 }
+.track .done, .track .now { background: var(--mark) } .track .done::after { background: var(--mark); border-color: var(--mark) }
+.track .now::after { width: 18px; height: 18px; top: -7px; right: -8px; background: var(--sign); border: 3px solid var(--mark) } .track.ended { opacity: .45; filter: grayscale(1) }
+
+/* Board */
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: 236px; gap: 12px; overflow-x: auto; padding-bottom: 16px; scroll-snap-type: x proximity }
+.column { background: var(--soft); border-radius: 6px; padding: 12px 8px; scroll-snap-align: start; border: 2px solid transparent; min-height: 320px } .column h2 { padding: 0 4px 10px } .column.over { border-color: var(--mark) } .column ul { display: grid; gap: 8px }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; gap: 6px; cursor: grab } .card.lifted { opacity: .4 } .card b { font-size: 17px; line-height: 1.25; overflow-wrap: anywhere } .card p { font-size: 15px }
+
+/* One drive */
+.top { display: flex; justify-content: space-between; align-items: center } .role { color: var(--quiet); font-size: 18px; margin-top: -16px }
+main > h1 { overflow-wrap: anywhere }
+.line { isolation: isolate; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) } .line li { position: relative } .line li::before { content: ''; position: absolute; top: 17px; left: -50%; width: 100%; height: 6px; background: var(--line) } .line li:first-child::before { display: none }
+.line .done::before, .line .now::before { background: var(--mark) }
+.line button { position: relative; z-index: 1; width: 100%; border: 0; background: none; flex-direction: column; padding: 6px 2px; gap: 6px; font-weight: 500 } .line i { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 5px solid var(--line); transition: transform var(--quick) } .line button:hover i { transform: scale(1.15) }
+.line .done i { background: var(--mark); border-color: var(--mark) } .line .now i { background: var(--sign); border-color: var(--mark) } .line .now button { font-weight: 800 } .line.ended { opacity: .55 }
+.closed { color: var(--quiet); margin-top: -12px }
+.sheet { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px } .sheet > div { display: grid; gap: 32px; align-content: start } .sheet section, form { display: grid; gap: 12px } .sheet h2 { font-size: 20px }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px } .field { display: grid; gap: 4px; align-content: start } .field label { font-weight: 500 } .error { color: var(--bad); font-size: 14px; font-weight: 600 }
+.tasks li { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); min-height: 44px } .tasks label { display: flex; gap: 10px; align-items: center; flex: 1; padding: 6px 0 } .tasks span { overflow-wrap: anywhere } .tasks :checked + span { text-decoration: line-through; color: var(--quiet) }
+.add-task { grid-template-columns: minmax(0, 1fr) auto } .fitbox { background: var(--soft); padding: 16px; border-radius: 6px } .fitbox.yes h2 { color: var(--good) } .fitbox.no h2 { color: var(--bad) }
+.history li { padding: 6px 0; display: flex; justify-content: space-between; gap: 12px } time { color: var(--quiet); font-size: 14px; flex: none }
+.narrow { max-width: 520px; display: grid; gap: 14px; justify-items: start } .narrow > div { width: 100% } .buttons { display: flex; flex-wrap: wrap; gap: 8px }
+.empty { display: block; padding: 48px 0; max-width: 520px } .empty h2 { font-size: 26px } .empty p { margin: 6px 0 16px }
+
+/* Dialogs and messages */
+dialog { border: 0; border-radius: 8px; padding: 24px; width: min(520px, calc(100vw - 24px)); background: var(--bg); color: var(--ink); max-height: calc(100dvh - 24px); overflow: auto } dialog::backdrop { background: #26131a99 }
+dialog[open] { animation: appear 180ms ease-out } @keyframes appear { from { opacity: 0; transform: translateY(8px) } }
+dialog h2 { font-size: 22px }
+#menu { margin-top: 12vh; padding: 12px } #menu ul { max-height: 50vh; overflow: auto; margin-top: 8px } #menu li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 6px; cursor: pointer } #menu li:hover { background: var(--soft) } #menu li[aria-selected=true] { background: var(--coach); color: #fff } #menu li span { opacity: .8; flex: none } #menu-none { padding: 12px 10px }
+#help dl { margin: 12px 0 } #help dl div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line) }
+#toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 8px 8px 8px 16px; display: flex; gap: 12px; align-items: center; min-height: 52px; width: max-content; max-width: calc(100vw - 24px); z-index: 5 } #toast button { background: var(--sign); color: var(--on-sign); border: 0 } #toast-text { padding-right: 8px }
+.skeleton { display: grid; gap: 12px; opacity: 0; animation: wait 1ms 150ms forwards } .skeleton i { height: 64px; background: var(--soft); border-radius: 6px } .skeleton i:first-child { height: 130px } @keyframes wait { to { opacity: 1 } }
+
+@media (max-width: 1080px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 104px; row-gap: 8px } .row-track { grid-column: 1 / -1; grid-row: 2 } .tools { grid-template-columns: 1fr 1fr } .tools input[type=search] { grid-column: 1 / -1 } .sheet { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 760px) {
+  body { display: block } button, .button, input, select, .check { min-height: 44px } .stage-select { min-height: 44px; font-size: 16px }
+  header { position: static; height: auto; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 10px } .brand { padding: 0; align-self: center } .head-end button { display: none } .head-end { grid-column: 1 / -1; margin: 0 }
+  nav { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); order: 3 } nav a { text-align: center; padding: 10px 4px } .page { padding-top: 20px }
+  .row { grid-template-columns: minmax(0, 1fr) auto } .row-date { grid-row: 2; grid-column: 1 / -1; display: flex; gap: 8px } .row-track { grid-row: 3 } .board { grid-auto-columns: min(82vw, 300px); scroll-snap-type: x mandatory }
+  .line { grid-template-columns: 1fr } .line button { flex-direction: row; justify-content: flex-start; gap: 12px } .line li::before { left: 13px; top: -50%; width: 6px; height: 100% }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation-duration: 1ms !important } }
+.tools.board-tools { grid-template-columns: minmax(0, 1fr) 160px auto }
+@media (max-width: 760px) { .tools.board-tools { grid-template-columns: 1fr 1fr } }
+
+/* Dashboard */
+h3 { font-size: 16px; margin: 0 }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 2px solid var(--ink) }
+.figures button { border: 0; border-radius: 0; background: none; display: grid; gap: 0; justify-items: start; text-align: left; padding: 14px 16px } .figures button + button { border-left: 1px solid var(--line) } .figures button:hover { background: var(--soft) }
+.figures b { font-size: 40px; line-height: 1.05; font-weight: 800; font-stretch: 85% } .figures small { font-size: 14px; font-weight: 400; color: var(--quiet) }
+.panels { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px 48px } .panel { display: grid; gap: 12px; align-content: start } .panel.wide { grid-column: 1 / -1 } .panel h2 { font-size: 22px } .panel-top { display: flex; justify-content: space-between; align-items: center } .panel-top span { display: flex; gap: 4px } .panel-top button { padding: 4px 12px }
+.bars { display: grid; gap: 2px } .bars button, .bars a { width: 100%; display: grid; grid-template-columns: 148px minmax(0, 1fr) 36px; gap: 12px; align-items: center; border: 0; background: none; color: inherit; text-decoration: none; text-align: left; padding: 6px 4px; border-radius: 4px; font-weight: 400; min-height: 40px } .bars button:not(:disabled):hover, .bars a:hover { background: var(--soft) } .bars b { text-align: right }
+.bar { height: 16px; border-radius: 0 4px 4px 0 } .bar i { display: block; height: 100%; background: var(--mark); border-radius: 0 4px 4px 0; transition: width 200ms ease-out } .bar .hollow { background: none; border: 2px solid var(--quiet) }
+.bars.packages a { grid-template-columns: 148px minmax(0, 1fr) 80px 128px } .packages small { font-size: 15px } .shut { color: var(--quiet) }
+.slider { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--soft); padding: 12px 16px; border-radius: 6px } .slider label { font-weight: 600 } .slider input { flex: 1 1 200px; width: auto; padding: 0; border: 0; background: none; accent-color: var(--mark) } .slider output { font-size: 26px; font-weight: 800; min-width: 44px } .saved { min-height: 40px; display: grid; align-items: center }
+.cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px } .cal-week { color: var(--quiet); font-size: 14px; text-align: center; padding-bottom: 4px }
+.cal-days button { border: 0; background: none; padding: 4px 0; min-height: 44px; flex-direction: column; justify-content: center; gap: 2px; font-weight: 500 } .cal-days button:hover { background: var(--soft) } .cal-days .outside { color: var(--quiet); font-weight: 400 } .cal-days .today { box-shadow: inset 0 0 0 2px var(--mark) } .cal-days button[aria-pressed=true] { background: var(--sign); color: var(--on-sign) }
+.cal-days span { display: flex; gap: 3px; height: 7px } .cal-days i { width: 7px; height: 7px; border-radius: 50%; background: var(--mark) } .cal-days [aria-pressed=true] i { background: #6e1431 }
+.day-list { display: grid; gap: 8px; justify-items: start; border-top: 1px solid var(--line); padding-top: 12px }
+.todo li { border-bottom: 1px solid var(--line) } .todo label { display: flex; gap: 12px; align-items: center; padding: 8px 0; cursor: pointer } .todo span { display: grid } .todo small { color: var(--quiet); font-size: 14px }
+.chosen { grid-column: 1 / -1 }
+@media (max-width: 1080px) { .panels { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 760px) {
+  nav { grid-template-columns: repeat(4, auto) } .figures { grid-template-columns: 1fr 1fr } .figures button:nth-child(3) { border-left: 0 } .figures button:nth-child(n+3) { border-top: 1px solid var(--line) }
+  .bars button, .bars a { grid-template-columns: 112px minmax(0, 1fr) 28px } .bars.packages a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px } .packages .bar { grid-column: 1 / -1; grid-row: 2 } .packages small { grid-column: 1 / -1; font-size: 14px }
+}
