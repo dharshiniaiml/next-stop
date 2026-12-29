@@ -1,77 +1,80 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg"><img src="banner-light.svg" width="100%" alt="Dharshini, AI and machine learning student, Bannari Amman Institute of Technology"></picture>
+# Next Stop
 
-### Hi, I'm Dharshini
+**A placement drive tracker for final-year students.** It shows what is coming next, which drives you are eligible for, and how far you have got with each company.
 
-I study Artificial Intelligence and Machine Learning at Bannari Amman Institute of Technology in Tamil Nadu. I work with data in Python and build for the web, so I can turn a model into something people can open and use.
+<a href="https://dharshiniaiml.github.io/next-stop/"><img src="assets/preview.gif" width="100%" alt="Moving a CGPA slider opens more companies, then a card is dragged across a board. Open the live app."></a>
 
-### Play with my projects
+<p align="center"><a href="https://dharshiniaiml.github.io/next-stop/"><img src="assets/open-demo.svg" height="52" alt="Open the dashboard"></a></p>
 
-Every preview below is a real, working demo. Tap one to try it.
+## Things to try
 
-<table>
-<tr>
-<td width="50%" valign="top"><a href="https://dharshiniaiml.github.io/CellSentry-AI/"><img src="projects/cellsentry.gif" width="100%" alt="A battery cell heats up, the AI warns, then the cell vents gas"></a><br><b>CellSentry</b><br>Watch an AI spot a failing battery cell, then decide whether to isolate it.<br><a href="https://dharshiniaiml.github.io/CellSentry-AI/"><b>Save the battery</b></a> · <a href="https://github.com/dharshiniaiml/CellSentry-AI">See the code</a></td>
-<td width="50%" valign="top"><a href="https://dharshiniaiml.github.io/Blood-cell-counter/"><img src="projects/blood-cell-counter.gif" width="100%" alt="Tapping cells and counting them against the AI"></a><br><b>Blood cell counter</b><br>Tap the red cells you can see, then compare your count with a neural network.<br><a href="https://dharshiniaiml.github.io/Blood-cell-counter/"><b>Play against the AI</b></a> · <a href="https://github.com/dharshiniaiml/Blood-cell-counter">See the code</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://dharshiniaiml.github.io/Dengue-early-warning/"><img src="projects/dengue-early-warning.gif" width="100%" alt="City windows light up as dengue cases rise beside a forecast"></a><br><b>Dengue early warning</b><br>Watch a city light up as cases rise, and decide when to raise the alert.<br><a href="https://dharshiniaiml.github.io/Dengue-early-warning/"><b>Play an outbreak</b></a> · <a href="https://github.com/dharshiniaiml/Dengue-early-warning">See the code</a></td>
-<td width="50%" valign="top"><a href="https://dharshiniaiml.github.io/Hospital-readmission-risk/"><img src="projects/hospital-readmission-risk.gif" width="100%" alt="Moving sliders changes a patient's readmission risk"></a><br><b>Hospital readmission risk</b><br>Move the sliders and see who may return to hospital within 30 days.<br><a href="https://dharshiniaiml.github.io/Hospital-readmission-risk/"><b>Open the live dashboard</b></a> · <a href="https://github.com/dharshiniaiml/Hospital-readmission-risk">See the code</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="https://dharshiniaiml.github.io/MissionReadyconvoyplanner/"><img src="projects/missionready.gif" width="100%" alt="Choosing trucks for a mission and running it"></a><br><b>MissionReady</b><br>Pick trucks for a mission and find out which would have broken down.<br><a href="https://dharshiniaiml.github.io/MissionReadyconvoyplanner/"><b>Plan a convoy</b></a> · <a href="https://github.com/dharshiniaiml/MissionReadyconvoyplanner">See the code</a></td><td width="50%" valign="top"><a href="https://dharshiniaiml.github.io/next-stop/"><img src="projects/next-stop.gif" width="100%" alt="Moving a CGPA slider opens more companies, then a card is dragged across a board"></a><br><b>Next Stop</b><br>Track placement drives and see which companies your CGPA opens.<br><a href="https://dharshiniaiml.github.io/next-stop/"><b>Open the dashboard</b></a> · <a href="https://github.com/dharshiniaiml/next-stop">See the code</a></td>
-</tr>
-</table>
+1. Drag the CGPA slider from 7.5 to 8.5 and watch more companies open.
+2. Click a bar in **How far your drives got** to see those companies.
+3. Pick a day in the calendar and add a drive on it.
+4. Open the board and drag a card to another stage, then press **Undo**.
 
-### Train a model yourself
+Built with plain JavaScript, HTML and CSS. The app itself has no framework, no build step and no dependencies.
 
-<a href="https://dharshiniaiml.github.io/dharshiniaiml/"><picture><source media="(prefers-color-scheme: dark)" srcset="play-dark.svg"><img src="play-light.svg" width="100%" alt="Train a model yourself. Open the playground."></picture></a>
+## What it does
 
-Add points, change the settings and watch a classifier retrain in your browser. It is written in plain JavaScript with no libraries.
+- **Dashboard:** key figures, a progress funnel, a month calendar, sectors, tasks, and a slider that shows which drives each CGPA opens. Each bar and figure opens the matching drives.
+- **Next stop sign:** the nearest date across all drives, with the preparation tasks still open.
+- **List and board:** the same drives grouped by date, or in columns you can drag between.
+- **Eligibility:** compares your CGPA and backlogs with each company's cut-off and gives the reason.
+- **Search and filters:** kept in the web address, so a refresh keeps your view.
+- **Undo and redo:** the last 50 changes to drives, including deletes.
+- **Saved on your device:** drives stay after a refresh, open without internet, and can be backed up to a file.
+- **Keyboard:** press `?` in the app for all shortcuts, or `Ctrl K` for the command menu.
 
-### Tools I use
+The first visit shows example entries. The company names are real, but every date, package, cut-off and result is made up. This project is not connected with any of those companies.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="tools-dark.svg"><img src="tools-light.svg" width="100%" alt="Tools: Python, NumPy, pandas, HTML, CSS, JavaScript"></picture>
+## Run it
 
-### What I'm focused on
+```bash
+python3 -m http.server 8080     # then open http://localhost:8080
+npm test                        # rules and storage, needs only Node.js
+npm install && npx playwright install chromium
+npm run test:browser            # the real app in Chrome
+```
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="ml-dark.svg"><img src="ml-light.svg" width="49%" alt="Machine learning: models that predict"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="dl-dark.svg"><img src="dl-light.svg" width="49%" alt="Deep learning: networks that learn"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="cv-dark.svg"><img src="cv-light.svg" width="49%" alt="Computer vision: reading images"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="nlp-dark.svg"><img src="nlp-light.svg" width="49%" alt="Language processing: reading text"></picture>
-</p>
+## How it works
 
-Open a topic to see the idea behind each picture.
+```mermaid
+flowchart LR
+  A[Click or key] --> B[app.js]
+  B --> C[store.js: commit]
+  C --> D[views.js: HTML text]
+  D --> E[morph.js: change only what differs]
+  C --> F[db.js: IndexedDB]
+  F -- save failed --> C
+```
 
-<details>
-<summary><b>Machine learning: fitting a line to data</b></summary>
-<br>
+| File | Job |
+|---|---|
+| `js/logic.js` | Rules: dates, form checks, eligibility, search, grouping, backups |
+| `js/store.js` | The only place drives change. Handles undo, redo and rollback |
+| `js/db.js` | Reads and writes IndexedDB |
+| `js/views.js` | Turns data into HTML text |
+| `js/dashboard.js` | The dashboard panels |
+| `js/companies.js` | Company and sector names suggested while typing |
+| `js/morph.js` | Updates the page without losing focus or typed text |
+| `js/app.js` | Connects clicks, keys, dialogs and drag and drop |
+| `sw.js` | Keeps a copy of the app for offline use |
 
-The line is placed to keep the total squared distance to the points as small as possible. The thin vertical lines are the errors, or residuals. Large ones show where the model is wrong and are the first place to look.
+**One path for every change.** `commit()` stores the old and new version of each record, shows the change at once, then saves it. If saving fails, the old version comes back and the user is told.
 
-</details>
-<details>
-<summary><b>Deep learning: layers of simple units</b></summary>
-<br>
+**Deletes can be undone.** A deleted drive is marked with `deletedAt` and removed from storage the next time the app opens.
 
-Each circle adds up its inputs, applies a simple function and passes the result on. Training adjusts the strength of every connection until the output matches the examples.
+**Dragging changes one record.** A moved card gets an `order` halfway between its neighbours.
 
-</details>
-<details>
-<summary><b>Computer vision: finding an object in pixels</b></summary>
-<br>
+**Typed text is never run as code.** All user text passes through `esc()`, and only `http` and `https` links are accepted.
 
-An image is a grid of numbers. A detection model looks for patterns in that grid and returns a box around what it finds, with a confidence score.
+## Limits
 
-</details>
-<details>
-<summary><b>Language processing: which words matter to each other</b></summary>
-<br>
+- Data stays in one browser. There is no account or sync between devices.
+- Eligibility covers CGPA and backlogs only, not branch or year.
+- Dragging does not work on touch screens. The stage menu on each card does the same job.
 
-The arcs link words that depend on each other, and thicker arcs mean a stronger link. This is the idea behind attention, which modern language models are built on.
+## AI use
 
-</details>
-
-### Get in touch
-
-I'm open to internships, hackathons and project collaborations. You can [open an issue here](https://github.com/dharshiniaiml/dharshiniaiml/issues/new) to reach me.
+Claude helped build this project. See [AI_USAGE.md](AI_USAGE.md).
